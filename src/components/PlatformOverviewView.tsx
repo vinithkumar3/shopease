@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   BarChart3,
+  Check,
   CheckCircle2,
   Layers,
   PlusCircle,
@@ -17,43 +18,116 @@ interface PlatformOverviewViewProps {
   onInspectProduct: (productId: string) => void;
 }
 
+interface SaasPlan {
+  id: 'starter' | 'growth' | 'enterprise';
+  name: string;
+  monthlyPrice: string;
+  annualPrice: string;
+  platformFee: string;
+  summary: string;
+  limits: string;
+  features: string[];
+  highlighted?: boolean;
+  ctaLabel: string;
+}
+
+const SAAS_PLANS: SaasPlan[] = [
+  {
+    id: 'starter',
+    name: 'Starter',
+    monthlyPrice: '₹1,499/mo',
+    annualPrice: '₹1,199/mo',
+    platformFee: '2% platform fee per online order',
+    summary: 'For solo sellers and new D2C brands launching fast.',
+    limits: 'Up to 100 products · 1 Admin user',
+    features: [
+      'Responsive storefront & category filters',
+      'Cart with Card, UPI & Cash on Delivery',
+      '0% fee on Cash on Delivery orders',
+      'Standard email support',
+    ],
+    ctaLabel: 'Select Starter Plan',
+  },
+  {
+    id: 'growth',
+    name: 'Growth',
+    monthlyPrice: '₹3,999/mo',
+    annualPrice: '₹3,199/mo',
+    platformFee: '0.5% platform fee per online order',
+    summary: 'For scaling retail brands needing analytics & team access.',
+    limits: 'Up to 2,500 products · 5 Admin users',
+    features: [
+      'Everything in Starter + custom domain',
+      'Live revenue & category sales analytics',
+      'Low-stock alerts & instant restock controls',
+      'Priority WhatsApp & email onboarding',
+    ],
+    highlighted: true,
+    ctaLabel: 'Select Growth Plan',
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    monthlyPrice: '₹9,999/mo',
+    annualPrice: '₹7,999/mo',
+    platformFee: '0% platform fee (flat SaaS license)',
+    summary: 'For high-volume merchants & B2B/corporate storefronts.',
+    limits: 'Unlimited products · Unlimited Admin users',
+    features: [
+      'Zero transaction or platform commission',
+      'Multi-warehouse stock & bulk order portal',
+      'Custom branding, API webhooks & ERP sync',
+      'Dedicated account manager & 99.9% SLA',
+    ],
+    ctaLabel: 'Select Enterprise Plan',
+  },
+];
+
 export const PlatformOverviewView: React.FC<PlatformOverviewViewProps> = ({
   products,
   onNavigateTab,
   onInspectProduct,
 }) => {
+  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
+  const [selectedPlanId, setSelectedPlanId] = useState<SaasPlan['id']>('growth');
+
   const sampleProducts = products.slice(0, 4);
+  const selectedPlan =
+    SAAS_PLANS.find((plan) => plan.id === selectedPlanId) ?? SAAS_PLANS[1];
 
   return (
-    <section aria-label="ShopEase E-Commerce Platform Overview" className="space-y-8">
+    <section aria-label="ShopEase SaaS E-Commerce Platform" className="space-y-8">
       <div className="overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-7 text-white shadow-sm sm:p-10">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-200 ring-1 ring-blue-400/30">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            E-Commerce Platform for Sale &amp; Live Customization
+            ShopEase SaaS Commerce Platform
           </div>
 
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Launch Your Own Modern Online Store with ShopEase
+            All-in-One E-Commerce SaaS Platform for Growing Brands
           </h1>
 
           <p className="text-sm leading-relaxed text-blue-100 sm:text-base">
-            ShopEase is a complete, ready-to-launch e-commerce storefront and
-            management platform available for sale. Explore the live catalog of{' '}
-            {products.length} sample products, test the customer cart and
-            checkout flow, or sign in to the private Admin Workspace to add your
-            own products with images and monitor real-time sales.
+            Launch your branded online store in minutes with zero setup fee.
+            ShopEase includes a high-speed storefront, Card/UPI/COD checkout,
+            custom product publishing, and a private Admin portal for live
+            revenue and inventory control—starting at ₹1,499/month.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('catalog')}
+            <a
+              href="/?tab=catalog"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                onNavigateTab('catalog');
+              }}
               className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               Explore Live Storefront
-            </button>
+            </a>
 
             <a
               href={getBookDemoUrl()}
@@ -67,14 +141,210 @@ export const PlatformOverviewView: React.FC<PlatformOverviewViewProps> = ({
         </div>
       </div>
 
+      <section aria-label="SaaS Pricing and Platform Fees" className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">
+              Transparent SaaS Plans &amp; Platform Fees
+            </h2>
+            <p className="text-xs text-slate-600">
+              ₹0 setup fee · Upgrade, downgrade, or cancel anytime · Includes storefront hosting &amp; SSL
+            </p>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Billing Cycle Toggle"
+            className="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-xs font-semibold shadow-2xs"
+          >
+            <button
+              type="button"
+              onClick={() => setBillingCycle('monthly')}
+              aria-pressed={billingCycle === 'monthly'}
+              className={`rounded-md px-3 py-1.5 transition-colors ${
+                billingCycle === 'monthly'
+                  ? 'bg-blue-600 text-white'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Monthly Billing
+            </button>
+            <button
+              type="button"
+              onClick={() => setBillingCycle('annual')}
+              aria-pressed={billingCycle === 'annual'}
+              className={`rounded-md px-3 py-1.5 transition-colors ${
+                billingCycle === 'annual'
+                  ? 'bg-blue-600 text-white'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Annual Billing (Save 20%)
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {SAAS_PLANS.map((plan) => {
+            const isSelected = selectedPlanId === plan.id;
+            const displayedPrice =
+              billingCycle === 'annual' ? plan.annualPrice : plan.monthlyPrice;
+
+            return (
+              <div
+                key={plan.id}
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-xs transition-all ${
+                  isSelected
+                    ? 'border-blue-600 ring-2 ring-blue-100'
+                    : plan.highlighted
+                      ? 'border-blue-200'
+                      : 'border-slate-200'
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
+                    {plan.highlighted && (
+                      <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
+                        Most Popular
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="text-2xl font-bold text-slate-900">
+                      {displayedPrice}
+                    </div>
+                    <div className="mt-1 inline-block rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                      {plan.platformFee}
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-600">{plan.summary}</p>
+                  <p className="text-xs font-semibold text-slate-800">{plan.limits}</p>
+
+                  <ul className="space-y-2 border-t border-slate-100 pt-3 text-xs text-slate-700">
+                    {plan.features.map((feat, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <Check
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600"
+                          aria-hidden="true"
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedPlanId(plan.id)}
+                  className={`mt-5 w-full rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
+                    isSelected
+                      ? 'bg-blue-600 text-white hover:bg-blue-700'
+                      : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
+                  }`}
+                >
+                  {plan.ctaLabel}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        <div
+          role="status"
+          className="flex flex-col justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs text-blue-950 sm:flex-row sm:items-center"
+        >
+          <div className="flex items-start gap-2.5">
+            <CheckCircle2
+              className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
+              aria-hidden="true"
+            />
+            <div>
+              <span className="font-bold">
+                Selected Plan: {selectedPlan.name} (
+                {billingCycle === 'annual'
+                  ? selectedPlan.annualPrice
+                  : selectedPlan.monthlyPrice}
+                )
+              </span>{' '}
+              — {selectedPlan.platformFee} · {selectedPlan.limits}.
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigateTab('catalog')}
+            className="shrink-0 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+          >
+            Preview Storefront
+          </button>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <Layers className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <h3 className="mt-3 text-sm font-bold text-slate-900">
+            1. Launch Storefront
+          </h3>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            Ready-made product grid with category filters, search, stock badges,
+            and full product detail pages.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <h3 className="mt-3 text-sm font-bold text-slate-900">
+            2. Accept Card, UPI &amp; COD
+          </h3>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            Built-in cart and checkout supporting Cards, UPI IDs, and Cash on
+            Delivery with instant Order IDs.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+            <PlusCircle className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <h3 className="mt-3 text-sm font-bold text-slate-900">
+            3. Add Custom Products
+          </h3>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            Merchants upload product photos or paste image URLs, set ₹ pricing,
+            specs, and stock in seconds.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+            <BarChart3 className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <h3 className="mt-3 text-sm font-bold text-slate-900">
+            4. Live Revenue Tracking
+          </h3>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            Separate Admin portal tracks total revenue, category sales, order
+            status, and inventory restocks.
+          </p>
+        </div>
+      </div>
+
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-base font-bold text-slate-900">
               Sample Storefront Products Included
             </h2>
             <p className="text-xs text-slate-600">
-              Preview sample items from the live catalog or add your own products in Admin.
+              Every SaaS workspace comes pre-loaded with sample items you can customize or replace.
             </p>
           </div>
           <button
@@ -115,7 +385,6 @@ export const PlatformOverviewView: React.FC<PlatformOverviewViewProps> = ({
                   <h3 className="mt-1 text-sm font-bold text-slate-900">
                     {product.name}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-600">{product.tagline}</p>
                 </div>
               </div>
               <div className="p-3.5 pt-0">
@@ -132,120 +401,38 @@ export const PlatformOverviewView: React.FC<PlatformOverviewViewProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-            <Layers className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <h2 className="mt-4 text-base font-bold text-slate-900">
-            1. Customer Storefront
-          </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            Clean product cards with studio product photos, category filters
-            (Fashion, Electronics, Home &amp; Kitchen, Accessories), stock
-            badges, keyword search, and dedicated product detail pages.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-            <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <h2 className="mt-4 text-base font-bold text-slate-900">
-            2. Instant Cart &amp; Checkout
-          </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            Shoppers add items in one click, adjust quantities, choose Card,
-            UPI, or Cash on Delivery, and place orders that generate an Order
-            ID and automatically deduct live inventory.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-            <PlusCircle className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <h2 className="mt-4 text-base font-bold text-slate-900">
-            3. Add Your Own Products
-          </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            Merchants can publish new products directly from the Admin
-            Dashboard—uploading product photos or pasting internet image URLs,
-            setting specs, pricing, and stock levels in seconds.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-            <BarChart3 className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <h2 className="mt-4 text-base font-bold text-slate-900">
-            4. Live Sales Analytics
-          </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            Protected behind a separate Admin Login screen, staff can track
-            total revenue, order volume, category performance, low-stock alerts,
-            and incoming customer orders in real time.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:grid-cols-2">
-        <div className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900">
-            Why Businesses Choose This Platform
-          </h2>
-          <ul className="space-y-2.5 text-sm text-slate-700">
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-              <span>
-                <strong>Fast storefront experience:</strong> Instant rendering
-                with responsive mobile and desktop layouts across all devices.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-              <span>
-                <strong>Clean role separation:</strong> Customers only see the
-                shopping experience; admin tools stay hidden behind Admin Login.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-              <span>
-                <strong>Easy catalog customization:</strong> Swap in your own
-                brand colors, categories, product photography, and pricing.
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 className="text-base font-bold text-slate-900">
+          Platform Fee &amp; SaaS Licensing FAQ
+        </h2>
+        <div className="mt-3 grid grid-cols-1 gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-3">
           <div>
-            <h3 className="text-base font-bold text-slate-900">
-              Ready to Own or Customize ShopEase?
+            <h3 className="font-semibold text-slate-900">
+              How do platform fees work?
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Book a live walkthrough to discuss custom branding, payment
-              gateway integration, multi-warehouse inventory, or bulk corporate
-              storefront licensing.
+            <p className="mt-1">
+              Starter charges 2% per online order (0% on COD), Growth lowers the
+              fee to 0.5%, and Enterprise charges 0% platform fee with a flat
+              monthly subscription.
             </p>
           </div>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('catalog')}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
-            >
-              Browse Sample Store
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('cart')}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              Open Cart View
-            </button>
+          <div>
+            <h3 className="font-semibold text-slate-900">
+              Are there any setup or hidden fees?
+            </h3>
+            <p className="mt-1">
+              No. Setup is ₹0, SSL and hosting are included, and merchants can
+              switch plans or export their catalog anytime.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-900">
+              How can I see a tailored demo?
+            </h3>
+            <p className="mt-1">
+              Click Book Live Demo at the top of this page to schedule a custom
+              walkthrough for your product catalog, domain, and payment setup.
+            </p>
           </div>
         </div>
       </div>

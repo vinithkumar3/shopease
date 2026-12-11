@@ -37,16 +37,14 @@ export const CartView: React.FC<CartViewProps> = ({
   onPlaceOrder,
   onGoToCatalog,
 }) => {
-  const [customerName, setCustomerName] = useState('Aarav Sharma');
-  const [customerEmail, setCustomerEmail] = useState('aarav.sharma@example.com');
-  const [shippingAddress, setShippingAddress] = useState(
-    '742 Indiranagar 100ft Rd, Bengaluru 560038'
-  );
+  const [customerName, setCustomerName] = useState('');
+  const [customerEmail, setCustomerEmail] = useState('');
+  const [shippingAddress, setShippingAddress] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
-  const [cardNumber, setCardNumber] = useState('4242 4242 4242 4242');
-  const [cardExpiry, setCardExpiry] = useState('08/29');
-  const [cardCvv, setCardCvv] = useState('424');
-  const [upiId, setUpiId] = useState('aarav.sharma@okaxis');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvv, setCardCvv] = useState('');
+  const [upiId, setUpiId] = useState('');
 
   const productMap = new Map(products.map((p) => [p.id, p]));
 
@@ -74,14 +72,13 @@ export const CartView: React.FC<CartViewProps> = ({
       paymentMethod === 'card'
         ? `Card •••• ${last4} (Paid)`
         : paymentMethod === 'upi'
-          ? `UPI ${upiId.trim() || 'aarav.sharma@okaxis'} (Paid)`
+          ? `UPI ${upiId.trim()} (Paid)`
           : 'Cash on Delivery (Pay on arrival)';
 
     onPlaceOrder({
-      customerName: customerName.trim() || 'Aarav Sharma',
-      customerEmail: customerEmail.trim() || 'aarav.sharma@example.com',
-      shippingAddress:
-        shippingAddress.trim() || '742 Indiranagar 100ft Rd, Bengaluru 560038',
+      customerName: customerName.trim(),
+      customerEmail: customerEmail.trim(),
+      shippingAddress: shippingAddress.trim(),
       paymentSummary,
     });
   };
@@ -233,7 +230,8 @@ export const CartView: React.FC<CartViewProps> = ({
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+                    placeholder="Enter full name"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -249,7 +247,8 @@ export const CartView: React.FC<CartViewProps> = ({
                     required
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+                    placeholder="you@example.com"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -265,7 +264,8 @@ export const CartView: React.FC<CartViewProps> = ({
                     required
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+                    placeholder="House/Flat, Street, City, PIN"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -332,9 +332,11 @@ export const CartView: React.FC<CartViewProps> = ({
                       <input
                         id="card-number"
                         type="text"
+                        required
                         value={cardNumber}
                         onChange={(e) => setCardNumber(e.target.value)}
-                        className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                        placeholder="1234 5678 9012 3456"
+                        className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -345,9 +347,11 @@ export const CartView: React.FC<CartViewProps> = ({
                         <input
                           id="card-expiry"
                           type="text"
+                          required
                           value={cardExpiry}
                           onChange={(e) => setCardExpiry(e.target.value)}
-                          className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                          placeholder="MM/YY"
+                          className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                         />
                       </div>
                       <div>
@@ -357,9 +361,11 @@ export const CartView: React.FC<CartViewProps> = ({
                         <input
                           id="card-cvv"
                           type="password"
+                          required
                           value={cardCvv}
                           onChange={(e) => setCardCvv(e.target.value)}
-                          className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                          placeholder="CVV"
+                          className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                         />
                       </div>
                     </div>
@@ -374,10 +380,11 @@ export const CartView: React.FC<CartViewProps> = ({
                     <input
                       id="upi-id"
                       type="text"
+                      required
                       value={upiId}
                       onChange={(e) => setUpiId(e.target.value)}
                       placeholder="name@bank"
-                      className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                      className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                     />
                   </div>
                 )}

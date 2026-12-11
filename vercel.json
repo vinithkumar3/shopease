@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|images/).*)",
+      "source": "/((?!assets/|images/|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ]

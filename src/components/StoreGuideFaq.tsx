@@ -87,14 +87,18 @@ export const StoreGuideFaq: React.FC<StoreGuideFaqProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onExplorePlatform('platform')}
+        <a
+          href="/platform"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            onExplorePlatform('platform');
+          }}
           className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
         >
           Explore Platform
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
+        </a>
       </section>
     </div>
   );
