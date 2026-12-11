@@ -66,7 +66,7 @@ export const CartView: React.FC<CartViewProps> = ({
   const handleCheckoutSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const digitsOnly = cardNumber.replace(/\D/g, '');
-    const last4 = digitsOnly.slice(-4) || '4242';
+    const last4 = digitsOnly.slice(-4) || '0000';
 
     const paymentSummary =
       paymentMethod === 'card'

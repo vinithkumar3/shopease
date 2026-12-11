@@ -405,7 +405,29 @@ export const PlatformOverviewView: React.FC<PlatformOverviewViewProps> = ({
         <h2 className="text-base font-bold text-slate-900">
           Platform Fee &amp; SaaS Licensing FAQ
         </h2>
-        <div className="mt-3 grid grid-cols-1 gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-3">
+        <div className="mt-3 grid grid-cols-1 gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h3 className="font-semibold text-slate-900">
+              Customer Buy Flow
+            </h3>
+            <p className="mt-1">
+              Open Catalog View, filter by category or search, click Inspect for
+              specs, click Add to bag, open Cart, enter Name, Email, and Address,
+              pick Card, UPI Pay, or Cash (COD), and click Place Order.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-900">
+              Admin Product Add &amp; Sales Flow
+            </h3>
+            <p className="mt-1">
+              Merchants use the private /admin portal (email admin@shopease.com)
+              to view Total Revenue, Orders Placed, Category Sales, and Customer
+              Orders, restock with +1 Stock, delete items, or publish products
+              using Name, Category, Image URL/Upload Photo, Tagline, Specs,
+              Stock, and Price via Create Product.
+            </p>
+          </div>
           <div>
             <h3 className="font-semibold text-slate-900">
               How do platform fees work?
@@ -413,21 +435,12 @@ export const PlatformOverviewView: React.FC<PlatformOverviewViewProps> = ({
             <p className="mt-1">
               Starter charges 2% per online order (0% on COD), Growth lowers the
               fee to 0.5%, and Enterprise charges 0% platform fee with a flat
-              monthly subscription.
+              monthly subscription and ₹0 setup fee.
             </p>
           </div>
           <div>
             <h3 className="font-semibold text-slate-900">
-              Are there any setup or hidden fees?
-            </h3>
-            <p className="mt-1">
-              No. Setup is ₹0, SSL and hosting are included, and merchants can
-              switch plans or export their catalog anytime.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-slate-900">
-              How can I see a tailored demo?
+              How can I book a live demo?
             </h3>
             <p className="mt-1">
               Click Book Live Demo at the top of this page to schedule a custom

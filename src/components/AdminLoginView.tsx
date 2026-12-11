@@ -28,7 +28,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-100 px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-100 px-4 py-10">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white">
@@ -124,6 +124,34 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
           </button>
         </div>
       </div>
+
+      <section
+        aria-label="Admin Portal Capabilities"
+        className="mt-5 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-600 shadow-xs"
+      >
+        <h2 className="text-sm font-bold text-slate-900">
+          Inside the Admin Dashboard
+        </h2>
+        <ul className="mt-2 space-y-1.5">
+          <li>
+            <strong>Sales Overview:</strong> Tracks Total Revenue, Orders Placed,
+            Units Sold, Low Stock Alerts, Revenue by Category, and Recent
+            Customer Orders (including Card, UPI, or Cash on Delivery payment
+            status).
+          </li>
+          <li>
+            <strong>Add Product Flow:</strong> Enter Name, Category, Product
+            Image (preset, URL, or Upload Photo), Tagline, 3 Specs, Stock, and
+            Price—or click <em>Load Sample Product</em>—and submit{' '}
+            <em>Create Product</em> to publish live to the catalog.
+          </li>
+          <li>
+            <strong>Inventory Control:</strong> Click <em>+1 Stock</em> to
+            restock any item, <em>Delete</em> to remove a listing, or{' '}
+            <em>Reset Store Data</em> to restore the 8 starter products.
+          </li>
+        </ul>
+      </section>
     </div>
   );
 };
