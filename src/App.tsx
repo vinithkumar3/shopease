@@ -367,7 +367,7 @@ export function App() {
               onInspectProduct={handleInspectProduct}
               onAddToCart={handleAddToCart}
             />
-            <StoreGuideFaq onExplorePlatform={handleNavigateTab} />
+            <StoreGuideFaq />
           </>
         )}
 

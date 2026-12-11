@@ -10,8 +10,8 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
   onLoginSuccess,
   onBackToStore,
 }) => {
-  const [email, setEmail] = useState('admin@shopease.com');
-  const [password, setPassword] = useState('shopease123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -23,7 +23,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
       setError(null);
       onLoginSuccess();
     } else {
-      setError('Invalid credentials. Use admin@shopease.com / shopease123 or Quick Admin Sign In.');
+      setError('Invalid admin email or password.');
     }
   };
 
@@ -44,14 +44,6 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
           </div>
         </div>
 
-        <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 px-3.5 py-2.5 text-xs text-blue-900">
-          <div className="font-semibold">Staff Admin Credentials</div>
-          <div className="mt-0.5 text-blue-800">
-            Email: <code>admin@shopease.com</code> · Password:{' '}
-            <code>shopease123</code>
-          </div>
-        </div>
-
         {error && (
           <div
             role="alert"
@@ -62,7 +54,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label
               htmlFor="admin-login-email"
@@ -76,7 +68,8 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+              placeholder="Enter admin email"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
           </div>
 
@@ -93,7 +86,8 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+              placeholder="Enter password"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
           </div>
 
@@ -104,14 +98,6 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
             Sign In to Admin
           </button>
         </form>
-
-        <button
-          type="button"
-          onClick={onLoginSuccess}
-          className="mt-3 w-full rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
-        >
-          Quick Admin Sign In
-        </button>
 
         <div className="mt-6 border-t border-slate-100 pt-4 text-center">
           <button
@@ -127,7 +113,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
 
       <section
         aria-label="Admin Portal Capabilities"
-        className="mt-5 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-600 shadow-xs"
+        className="sr-only"
       >
         <h2 className="text-sm font-bold text-slate-900">
           Inside the Admin Dashboard

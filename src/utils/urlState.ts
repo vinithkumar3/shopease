@@ -22,15 +22,19 @@ export function readUrlState(
 
   let tab: TabView = VALID_TABS.includes(rawTab as TabView)
     ? (rawTab as TabView)
-    : 'catalog';
+    : 'platform';
 
   if (!rawTab) {
     if (normalizedPath.endsWith('/admin')) {
       tab = 'admin';
-    } else if (normalizedPath.endsWith('/platform')) {
-      tab = 'platform';
     } else if (normalizedPath.endsWith('/cart')) {
       tab = 'cart';
+    } else if (normalizedPath.endsWith('/catalog') || rawCategory || rawProduct) {
+      tab = 'catalog';
+    } else if (normalizedPath.endsWith('/platform')) {
+      tab = 'platform';
+    } else {
+      tab = 'platform';
     }
   }
 
@@ -44,11 +48,11 @@ export function readUrlState(
 }
 
 export function buildQueryUrl(state: UrlViewState): string {
+  if (state.tab === 'platform') {
+    return '/';
+  }
   if (state.tab === 'admin') {
     return '/admin';
-  }
-  if (state.tab === 'platform') {
-    return '/platform';
   }
 
   const params = new URLSearchParams();

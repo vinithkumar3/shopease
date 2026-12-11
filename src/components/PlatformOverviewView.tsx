@@ -254,32 +254,22 @@ export const PlatformOverviewView: React.FC<PlatformOverviewViewProps> = ({
 
         <div
           role="status"
-          className="flex flex-col justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs text-blue-950 sm:flex-row sm:items-center"
+          className="flex items-start gap-2.5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs text-blue-950"
         >
-          <div className="flex items-start gap-2.5">
-            <CheckCircle2
-              className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
-              aria-hidden="true"
-            />
-            <div>
-              <span className="font-bold">
-                Selected Plan: {selectedPlan.name} (
-                {billingCycle === 'annual'
-                  ? selectedPlan.annualPrice
-                  : selectedPlan.monthlyPrice}
-                )
-              </span>{' '}
-              — {selectedPlan.platformFee} · {selectedPlan.limits}.
-            </div>
+          <CheckCircle2
+            className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
+            aria-hidden="true"
+          />
+          <div>
+            <span className="font-bold">
+              Selected Plan: {selectedPlan.name} (
+              {billingCycle === 'annual'
+                ? selectedPlan.annualPrice
+                : selectedPlan.monthlyPrice}
+              )
+            </span>{' '}
+            — {selectedPlan.platformFee} · {selectedPlan.limits}.
           </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigateTab('catalog')}
-            className="shrink-0 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
-          >
-            Preview Storefront
-          </button>
         </div>
       </section>
 
@@ -421,11 +411,11 @@ export const PlatformOverviewView: React.FC<PlatformOverviewViewProps> = ({
               Admin Product Add &amp; Sales Flow
             </h3>
             <p className="mt-1">
-              Merchants use the private /admin portal (email admin@shopease.com)
-              to view Total Revenue, Orders Placed, Category Sales, and Customer
-              Orders, restock with +1 Stock, delete items, or publish products
-              using Name, Category, Image URL/Upload Photo, Tagline, Specs,
-              Stock, and Price via Create Product.
+              Merchants sign in at the private /admin portal to view Total
+              Revenue, Orders Placed, Category Sales, and Customer Orders,
+              restock with +1 Stock, delete items, or publish products using
+              Name, Category, Image URL/Upload Photo, Tagline, Specs, Stock, and
+              Price via Create Product.
             </p>
           </div>
           <div>
